@@ -1,0 +1,256 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+	<div class="col-xs-12 col-md-6">
+		<div class="box box-primary">
+			<div class="panel-heading">
+				订单信息
+			</div>
+			<div class="panel-body">
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Out_trade_no')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-out_trade_no" disabled class="form-control" name="row[out_trade_no]" type="text"
+							value="{$row.out_trade_no|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Transaction_id')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-transaction_id" disabled class="form-control" name="row[transaction_id]"
+							type="text" value="{$row.transaction_id|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('User_id')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-user_id" disabled data-rule="required" data-source="youyibusinesscard/user/index"
+							data-field="nickname" class="form-control selectpage" name="row[user_id]" type="text"
+							value="{$row.user_id|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Staff_user_id')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-staff_user_id" disabled 
+							data-source="youyibusinesscard/user/index" class="form-control selectpage"
+							name="row[staff_user_id]" data-field="nickname" type="text" value="{$row.staff_user_id|htmlentities}">
+					</div>
+				</div> 
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Product_title')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-product_title" class="form-control" disabled name="row[product_title]" type="text"
+							value="{$row.product_title|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Buy_num')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-buy_num" disabled class="form-control" name="row[buy_num]" type="number"
+							value="{$row.buy_num|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Unit_price')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-unit_price" disabled class="form-control" step="0.01" name="row[unit_price]"
+							type="number" value="{$row.unit_price|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Total_price')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-total_price" disabled class="form-control" step="0.01" name="row[total_price]"
+							type="number" value="{$row.total_price|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Reality_price')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-reality_price" disabled class="form-control" step="0.01" name="row[reality_price]"
+							type="number" value="{$row.reality_price|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Express_price')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-express_price" disabled class="form-control" step="0.01" name="row[express_price]"
+							type="number" value="{$row.express_price|htmlentities}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Pay_time')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-pay_time" class="form-control datetimepicker"
+							data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[pay_time]" disabled
+							type="text" value="{:$row.pay_time?datetime($row.pay_time):''}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Express_time')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-express_time" class="form-control datetimepicker"
+							data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[express_time]" disabled
+							type="text" value="{:$row.express_time?datetime($row.express_time):''}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Confirm_time')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-confirm_time" class="form-control datetimepicker"
+							data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[confirm_time]" disabled
+							type="text" value="{:$row.confirm_time?datetime($row.confirm_time):''}">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Pay_status')}:</label>
+					<div class="col-xs-12 col-sm-10">
+
+						<div class="radio">
+							{foreach name="payStatusList" item="vo"}
+							<label for="row[pay_status]-{$key|htmlentities}"><input id="row[pay_status]-{$key|htmlentities}"
+									name="row[pay_status]" type="radio" disabled value="{$key|htmlentities}" {in name="key"
+									value="$row.pay_status" }checked{/in} /> {$vo|htmlentities}</label>
+							{/foreach}
+						</div>
+
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Order_status')}:</label>
+					<div class="col-xs-12 col-sm-10">
+
+						<div class="radio">
+							{foreach name="orderStatusList" item="vo"}
+							<label for="row[order_status]-{$key|htmlentities}"><input id="row[order_status]-{$key|htmlentities}"
+									name="row[order_status]" type="radio" value="{$key|htmlentities}" disabled {in name="key"
+									value="$row.order_status" }checked{/in} /> {$vo|htmlentities}</label>
+							{/foreach}
+						</div>
+
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Comment_status')}:</label>
+					<div class="col-xs-12 col-sm-10">
+
+						<div class="radio">
+							{foreach name="commentStatusList" item="vo"}
+							<label for="row[comment_status]-{$key|htmlentities}"><input id="row[comment_status]-{$key|htmlentities}"
+									name="row[comment_status]" type="radio" value="{$key|htmlentities}" disabled {in name="key"
+									value="$row.comment_status" }checked{/in} /> {$vo|htmlentities}</label>
+							{/foreach}
+						</div>
+
+					</div>
+				</div> 
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Status')}:</label>
+					<div class="col-xs-12 col-sm-10">
+
+						<div class="radio">
+							{foreach name="statusList" item="vo"}
+							<label for="row[status]-{$key|htmlentities}"><input id="row[status]-{$key|htmlentities}" name="row[status]"
+									type="radio" value="{$key|htmlentities}" {in name="key" value="$row.status" }checked{/in} />
+								{$vo|htmlentities}</label>
+							{/foreach}
+						</div>
+
+					</div>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+    <div class="col-xs-12 col-md-6"> 
+		<div class="box box-primary">
+			<div class="panel-heading">
+				收货地址信息
+			</div>
+			<div class="panel-body">
+				 <div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Address_name')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input  class="form-control" disabled type="text"
+							value="{$row.address_name|htmlentities}">
+					</div>
+				</div>
+				 <div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Address_phone')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input  class="form-control" disabled type="text"
+							value="{$row.address_phone|htmlentities}">
+					</div>
+				</div>
+				 <div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">收货地址:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input  class="form-control" disabled type="text"
+							value="{$row.address_province|htmlentities}{$row.address_city|htmlentities}{$row.address_area|htmlentities}{$row.address|htmlentities}">
+					</div>
+				</div>
+			</div>
+		</div>
+ 
+		<div class="box box-primary">
+			<div class="panel-heading">
+				快递信息
+			</div>
+			<div class="panel-body">
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Express_status')}:</label>
+					<div class="col-xs-12 col-sm-10">
+					
+						<div class="radio">
+							{foreach name="expressStatusList" item="vo"}
+							<label for="row[express_status]-{$key|htmlentities}"><input id="row[express_status]-{$key|htmlentities}"
+									name="row[express_status]" type="radio" value="{$key|htmlentities}" {in name="key"
+									value="$row.express_status" }checked{/in} /> {$vo|htmlentities}</label>
+							{/foreach}
+						</div>
+					
+					</div>
+				</div>
+				
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Express_name')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-express_name" 
+							data-source="youyibusinesscard/express/index" data-params='{"custom[status]":1}' class="form-control selectpage"
+							name="row[express_name]" data-field="name" type="text" value="{$row.express_name|htmlentities}">
+					</div>
+				</div>
+				 
+				
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Express_number')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<input id="c-express_number" class="form-control" name="row[express_number]" type="text"
+							value="{$row.express_number|htmlentities}">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="box box-primary">
+			<div class="panel-heading">
+				订单备注
+			</div>
+			<div class="panel-body">
+				<div class="form-group">
+					<label class="control-label col-xs-12 col-sm-2">{:__('Notes')}:</label>
+					<div class="col-xs-12 col-sm-10">
+						<textarea style='min-height:100px' id="c-notes" class="form-control" name="row[notes]" type="text">{$row.notes|htmlentities}</textarea>
+					</div>
+				</div>
+			</div>
+		</div>
+				
+	</div> 
+
+	<div class="form-group layer-footer">
+		<label class="control-label col-xs-12 col-sm-2"></label>
+		<div class="col-xs-12 col-sm-10">
+			<button type="submit" class="btn btn-primary btn-embossed disabled">{:__('OK')}</button>
+		</div>
+	</div>
+</form>

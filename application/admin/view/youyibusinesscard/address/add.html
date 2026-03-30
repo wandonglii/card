@@ -1,0 +1,76 @@
+<form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('User_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-user_id" data-rule="required" data-source="youyibusinesscard/user/index" data-field="nickname" class="form-control selectpage" name="row[user_id]" type="text" value="">
+        </div>
+    </div>
+     
+    
+    	<div class="form-group">
+    	    <label class="control-label col-xs-12 col-sm-2">城市:</label>
+    	    <div class="col-xs-12 col-sm-8">
+    	        
+    	        <div class="col-xs-6 col-sm-3" style="padding-left:0">
+    	        <input id="c-province_code" data-rule="required" placeholder="请选择省" data-source='youyibusinesscard/address/getCity?type=1' class="form-control selectpage" data-field="name" data-primary-key='code' name="row[province_code]" type="text"> 
+    	        </div>
+    	        <div class="col-xs-6 col-sm-3" style="padding-left:0;padding-right:0"> 
+    	        <input id="c-city_code" data-rule="required" placeholder="请选择市" data-source="youyibusinesscard/address/getCity?type=2" class="form-control selectpage"  data-field="name"  data-primary-key='code'  name="row[city_code]" type="int">
+    	        </div>
+    	       <div class="col-xs-6 col-sm-3" style="padding-right:0"> 
+    	        <input id="c-area_code" data-rule="required"  placeholder="请选择区县" data-source="youyibusinesscard/address/getCity?type=3" class="form-control selectpage" data-field="name"  data-primary-key='code'  name="row[area_code]" type="text">
+    	        </div> 
+    	
+    	    </div> 
+    	</div>
+		 
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Address')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-address" data-rule="required" class="form-control" name="row[address]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Name')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-name" data-rule="required" class="form-control" name="row[name]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Phone')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-phone" data-rule="required" class="form-control" name="row[phone]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Is_default')}:</label>
+        <div class="col-xs-12 col-sm-8">
+                        
+            <select  id="c-is_default" class="form-control selectpicker" name="row[is_default]">
+                {foreach name="isDefaultList" item="vo"}
+                    <option value="{$key|htmlentities}" {in name="key" value="2"}selected{/in}>{$vo|htmlentities}</option>
+                {/foreach}
+            </select>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Status')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="radio">
+            {foreach name="statusList" item="vo"}
+            <label for="row[status]-{$key|htmlentities}"><input id="row[status]-{$key|htmlentities}" name="row[status]" type="radio" value="{$key|htmlentities}" {in name="key" value="1"}checked{/in} /> {$vo|htmlentities}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('OK')}</button>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,58 @@
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>{:__('Title')}</th>
+            <th>{:__('Content')}</th>
+        </tr>
+    </thead>
+    <tbody>
+		
+		<tr>
+		    <td>审核状态</td>
+		    <td style="word-break: break-all;color:red">{$row.examine_status|htmlentities}</td>
+		</tr>
+        <tr>
+            <td>订单号</td>
+            <td style="word-break: break-all;">{$row.out_refund_no|htmlentities}</td>
+        </tr>
+		<tr>
+		    <td>售后类型</td>
+		    <td style="word-break: break-all;">{$row.type|htmlentities}</td>
+		</tr>
+		<tr>
+		    <td>退款金额</td>
+		    <td style="word-break: break-all;">{$row.aftersales_price|htmlentities}</td>
+		</tr>
+		<tr>
+		    <td>申请说明</td>
+		    <td style="word-break: break-all;">{$row.notes|htmlentities}</td>
+		</tr>
+		<tr>
+		    <td>商家回复</td>
+		    <td style="word-break: break-all;">{$row.merchant_message|htmlentities}</td>
+		</tr>
+		<tr>
+		    <td>退款时间</td>
+		    <td style="word-break: break-all;">{$row.aftersales_time|htmlentities}</td>
+		</tr>
+		<tr>
+		    <td>申请时间</td>
+		    <td style="word-break: break-all;">{$row.createtime|htmlentities}</td>
+		</tr>
+		<tr>
+		    <td>图片说明</td>
+		    <td style="word-break: break-all;">
+				 {volist name="row.images" id="vo"  }
+				<a href="{$vo|htmlentities}" target="_blank"><img src='{$vo|htmlentities}' style="width:150px"></a>
+				 {/volist}
+			</td>
+		</tr>
+      
+    </tbody>
+</table>
+<div class="hide layer-footer">
+    <label class="control-label col-xs-12 col-sm-2"></label>
+    <div class="col-xs-12 col-sm-8">
+        <button type="reset" class="btn btn-primary btn-embossed btn-close" onclick="Layer.closeAll();">{:__('Close')}</button>
+    </div>
+</div>
